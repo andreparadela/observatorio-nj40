@@ -1,0 +1,63 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#b7192a">
+  <meta name="description" content="Um olhar sobre o funcionamento dos Núcleos de Justiça 4.0 nos tribunais brasileiros. Panorama visual e acessível, com situação, histórico normativo e fontes oficiais de cada núcleo mapeado.">
+  <title>Observatório dos Núcleos de Justiça 4.0</title>
+  <link rel="icon" href="assets/simbolo.jpg">
+  <link rel="stylesheet" href="styles.css">
+  <script defer src="config.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<a class="skip" href="#panorama">Ir para o conteúdo</a>
+<header class="header">
+  <a class="brand" href="#inicio" aria-label="Observatório dos Núcleos de Justiça 4.0, início"><img src="assets/simbolo.jpg" alt="Símbolo institucional" width="48" height="48"><span>OBSERVATÓRIO<small>NÚCLEOS DE JUSTIÇA 4.0</small></span></a>
+  <button class="menu-toggle" aria-label="Abrir navegação" aria-expanded="false" aria-controls="navigation">Menu</button>
+  <nav id="navigation" aria-label="Principal"><a href="#panorama">Panorama</a><a href="#nucleos">Núcleos</a><a href="#trajetoria">Trajetória</a><a href="#criterios">Critérios</a><a href="#referencias">Referências</a></nav>
+</header>
+<main>
+  <section class="hero" id="inicio">
+    <div class="hero-inner wrap">
+      <div class="hero-copy"><p class="eyebrow light">OBSERVATÓRIO · TRIBUNAIS BRASILEIROS</p><h1>Núcleos de<br>Justiça <em>4.0</em></h1><p class="hero-description">Um olhar sobre o funcionamento dos Núcleos de Justiça 4.0 nos tribunais brasileiros.<br>Experiências nacionais em um panorama visual e acessível.</p><div class="hero-actions"><a class="button primary" href="#panorama">Explorar o panorama</a><a class="text-link light-link" href="#sobre">Conheça o Observatório</a></div></div>
+      <div class="hero-art" aria-hidden="true"><div class="art-top"><span>BRASIL</span><span>BR</span></div><img src="assets/simbolo.jpg" alt="" width="330" height="330"><div class="art-bottom"><span>Núcleos de Justiça<br>nos tribunais brasileiros</span><strong>4.0</strong></div></div>
+    </div>
+    <div class="hero-bottom wrap"><span>TRIBUNAIS MAPEADOS</span><span id="hero-coverage"></span></div>
+  </section>
+  <p class="load-status wrap" id="load-status" role="status">Carregando os dados do Observatório…</p>
+  <section class="overview wrap" aria-label="Números do panorama">
+    <div class="metric"><strong id="metric-total">–</strong><span>registros mapeados</span></div><div class="metric"><strong id="metric-active">–</strong><span>núcleos ativos</span></div><div class="metric"><strong id="metric-inactive">–</strong><span>registros inativos</span></div><div class="metric"><strong id="metric-courts">–</strong><span>tribunais mapeados</span></div>
+  </section>
+  <section id="sobre" class="intro wrap"><p class="eyebrow">SOBRE O OBSERVATÓRIO</p><div><h2>Diferentes desenhos.<br>Uma visão de conjunto.</h2><p>O “Observatório dos Núcleos de Justiça 4.0” é um projeto vinculado ao grupo de pesquisa “Sistema brasileiro de justiça multiportas: estrutura, características e tendências”, liderado por Fredie Didier Jr. e Leandro Fernandez e vinculado à Faculdade Baiana de Direito e Gestão.</p><p>O projeto conta com a coordenação de Anissara Toscan (Professora do Mestrado Profissional/FBD) e José Augusto Marques de Souza Neto (Mestrando no Mestrado Profissional/FBD), e colaboração de Mayara Medeiros (graduanda em Direito/UFBA) e André Paradela (advogado).</p></div></section>
+  <section class="panorama-section" id="panorama"><div class="wrap">
+    <div class="section-heading"><div><p class="eyebrow">PANORAMA INTERATIVO</p><h2>Explore as experiências.</h2></div><span class="edition-tag" id="edition-coverage"></span></div>
+    <p class="scope-update" id="scope-update"></p>
+    <form class="filters" id="filters" aria-label="Filtrar núcleos">
+      <label class="search-field">Buscar núcleo<input id="search" type="search" placeholder="Nome, tribunal ou área de atuação" autocomplete="off"></label>
+      <label>Tribunal<select id="tribunal" aria-label="Tribunal"><option value="">Todos</option></select></label>
+      <label>Situação<select id="status" aria-label="Situação"><option value="">Todas</option></select></label>
+      <label>Grau<select id="degree" aria-label="Grau de jurisdição"><option value="">Todos</option></select></label>
+      <label>Área ou finalidade<select id="purpose" aria-label="Área ou finalidade"><option value="">Todas</option></select></label>
+      <label>Função de apoio<select id="model" aria-label="Função de apoio"><option value="">Todas</option><option value="Sim">Com apoio</option><option value="Não">Sem apoio</option></select></label>
+      <button type="reset" class="reset">Limpar filtros</button>
+    </form>
+    <p class="result-count" id="results" aria-live="polite"></p>
+    <div class="charts">
+      <article class="chart-card status-card"><h3>Situação dos núcleos</h3><div class="status-content"><div class="donut" id="donut" role="img"><div><strong id="chart-total">–</strong><span>núcleos</span></div></div><div class="legend"><p><span class="swatch active"></span><span>Ativos</span><strong id="active-count">–</strong></p><p><span class="swatch inactive"></span><span>Inativos</span><strong id="inactive-count">–</strong></p><p id="pending-row" hidden><span class="swatch pending"></span><span>A confirmar</span><strong id="pending-count">–</strong></p><small id="status-note"></small></div></div></article>
+      <article class="chart-card purpose-card"><h3>Núcleos por tribunal</h3><div id="bars" class="bars"></div><p class="chart-note">Quantidade de núcleos na seleção.</p></article>
+    </div>
+    <div class="nuclei-heading" id="nucleos"><div><p class="eyebrow">FICHAS DOS NÚCLEOS</p><h2>Conheça cada núcleo.</h2></div><p>Selecione um núcleo para consultar<br>seu perfil e os documentos oficiais.</p></div>
+    <div id="nuclei-grid" class="nuclei-grid"></div><div class="list-pagination"><p id="visible-count" aria-live="polite"></p><button id="more-nuclei" type="button" class="button dark" hidden>Mostrar mais registros</button></div>
+    <div class="empty" id="empty" hidden><h3>Nenhum núcleo encontrado.</h3><p>Experimente outro termo ou remova os filtros.</p><button id="clear-empty" class="button dark">Limpar filtros</button></div>
+    <p class="classification-note">Apoio e autonomia são critérios independentes. A ausência de função de apoio não significa autonomia. <a href="#criterios">Entenda os critérios</a>.</p>
+  </div></section>
+  <section id="trajetoria" class="timeline-section wrap"><div class="section-heading"><div><p class="eyebrow">TRAJETÓRIA</p><h2>Uma experiência em movimento.</h2></div><p id="timeline-scope"></p></div><div id="timeline" class="timeline"></div><p class="chart-note">Os intervalos não estão representados em escala. As datas de vigência, instalação e revogação são distinguidas nas fichas; criação normativa não comprova início de funcionamento.</p></section>
+  <section class="criteria-section" id="criterios"><div class="wrap criteria-layout"><div><p class="eyebrow">CRITÉRIOS DE LEITURA</p><h2>Como ler<br>este panorama.</h2><p id="criteria-count"></p><p class="scope-note" id="criteria-scope"></p><p class="scope-note" id="validation-note"></p></div><div id="criteria-list" class="criteria-list"></div></div></section>
+  <section id="referencias" class="references-section wrap"><div class="section-heading"><div><p class="eyebrow">FONTES OFICIAIS</p><h2>Referências normativas.</h2></div><p>Acesse os atos oficiais<br>que fundamentam este panorama.</p></div><div id="references-list" class="references-list"></div><details class="more-references" id="more-references"><summary id="more-references-label">Ver todas as referências</summary><div id="references-extra" class="references-list"></div></details></section>
+</main>
+<footer class="footer wrap"><a class="brand" href="#inicio"><img src="assets/simbolo.jpg" alt="Símbolo institucional" width="44" height="44"><span>OBSERVATÓRIO<small>NÚCLEOS DE JUSTIÇA 4.0</small></span></a><p>Tribunais brasileiros<br>Mapeamento normativo e organizacional</p><a href="#inicio">Voltar ao início</a></footer>
+<dialog id="nucleus-dialog" aria-labelledby="detail-title"><div class="dialog-top"><span id="dialog-label">FICHA DO NÚCLEO</span><button id="close-dialog" aria-label="Fechar ficha">Fechar <span aria-hidden="true">×</span></button></div><div id="detail-content"></div></dialog>
+<noscript><p class="noscript">Ative o JavaScript para usar filtros e consultar as fichas.</p></noscript>
+</body></html>

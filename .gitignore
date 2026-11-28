@@ -1,0 +1,4 @@
+.claude/
+dados/origem/
+__pycache__/
+*.pyc
